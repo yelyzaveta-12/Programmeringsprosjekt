@@ -8,6 +8,7 @@ public class Customers {
 
     // a) Complete constructor
     public Customers(int size) {
+
         customers = new Customer[size];
     }
 

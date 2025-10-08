@@ -31,7 +31,7 @@ public class Invoice {
         //beregne stømpris
         public void computeAmount() {
 
-            double total = 0.0; //for-loop
+            double total = 0.0; //for-løkke
             for (int i = 0; i < usage.length; i++) {             // loop over days
                 for (int j = 0; j < usage[i].length; j++) {      // loop over hours
                     total += usage[i][j] * prices[i][j];         // usage * price
@@ -44,8 +44,8 @@ public class Invoice {
 
         System.out.println("*******************");
         System.out.println("Customer: " + c.getName());
-        System.out.println("Email: " + email);
-        System.out.println("Agreement" + getAgreement());
+        System.out.println("Email: " + c.getEmail());
+        System.out.println("Agreement" + c.getAgreement());
         System.out.println("Month: " + month);
         System.out.println();
 

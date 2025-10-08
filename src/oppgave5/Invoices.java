@@ -9,9 +9,12 @@ public class Invoices {
         //d flere fakturaer i klassen Invoices
         // som bruker computeAmount-metoden samt printInvoice-metoden
         // til å generere og skrive ut flere fakturaer.
+        for(Invoice i : invoices){
+            i.computeAmount();
+            i.printInvoice();
+        }
 
-        Invoice.computeAmount(invoices);
-        Invoice.printInvoice(invoices);
+
 
 
 
