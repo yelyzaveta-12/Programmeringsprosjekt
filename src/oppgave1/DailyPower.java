@@ -12,7 +12,7 @@ public class DailyPower {
 
         //try extrended loop as in the forelesning 
         for(double price : prices) {
-            System.out.print(price + " NOK ");
+            System.out.println(price + " NOK ");
         }
         System.out.println();
     }
@@ -36,7 +36,7 @@ public class DailyPower {
             sum += usage[i];
         }
 
-        // extended loop
+        //extended loop
         for(double u : usage) {
             sum += u;
         }
@@ -84,8 +84,9 @@ public class DailyPower {
         return powersupport;
     }
 
-    private static final double NORGESPRIS_KWH = 0.5; //o,50 nok/kWh
 
+
+    private static final double NORGESPRIS_KWH = 0.5; //o,50 nok/kWh
 
     // g) compute norges pris (peak usage) for a single day
     // aka norgepris = fastpris 0.50 nok/kWh

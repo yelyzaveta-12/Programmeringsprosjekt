@@ -8,7 +8,7 @@ public class MonthlyPower {
 
             for(int i = 0; i < usage.length; i++) {
                 for(int j = 0; j < usage[0].length; j++) {
-                    System.out.print(usage[i][j] + " ");
+                    System.out.print(usage[i][j]);
                 }
             }
         }
@@ -38,45 +38,38 @@ public class MonthlyPower {
         // d) determine whether a given threshold in powerusage for the month has been exceeded
         public static boolean exceedThreshold(double[][] powerusage, double threshold) {
 
-            boolean exceeded = false;
             double usage = 0;
 
             for(int  i = 0; i < powerusage.length; i++) {
                 for (int j = 0; j < powerusage[i].length; j++) {
                     usage += powerusage[i][j];
-                }
-                if (usage > threshold) {
-                    exceeded = true;
+                    if (usage > threshold) {
+                        return true;
+                    }
                 }
             }
-            return exceeded;
+            return false;
         }
 
         // e) compute spot price
         public static double computeSpotPrice(double[][] usage, double[][] prices) {
 
-            double price = 0;
-            double totalPrice = 0;
-            double totalUsage = 0;
+            double total = 0;
 
             for(int  i = 0; i < usage.length; i++) {
-                for(int  j = 0; j < usage[i].length; j++) {
-                    totalPrice += usage[i][j] * prices[i][j];
-                    totalUsage += usage[i][j];
-                }
+                for (int j = 0; j < usage[i].length; j++) {
+                    total += usage[i][j] * prices[i][j];
 
-                if(totalUsage > 0){
-                    price = totalPrice / totalUsage;
                 }
             }
-
-            return price;
+            return total;
         }
 
-        // f) power support for the month
+        // f) compute power support for the month
         public static double computePowerSupport(double[][] usage, double[][] prices) {
 
             double support = 0;
+
             for(int  i = 0; i < usage.length; i++) {
                 for(int  j = 0; j < usage[i].length; j++) {
                     double u = usage[i][j];
@@ -85,7 +78,7 @@ public class MonthlyPower {
                     // ??? support += usage[i][j] * prices[i][j];
 
                     if (p > 0.9375){
-                        support += (p - 0.9375) * u * 0.9;
+                        support += (p - 0.9375) * u * 0.9; //same formula as oppagave1
                     }
                 }
             }
@@ -93,18 +86,24 @@ public class MonthlyPower {
             return support;
         }
 
+
+
         // g) Norgesprice for the month
         public static double computeNorgesPrice(double[][] usage) {
 
-            double price = 0;
+            double totalUsage = 0;
 
-            for(int  i = 0; i < usage.length; i++) {
-                for(int  j = 0; j < usage[i].length; j++) {
-                    price += usage[i][j] * (1 / 2);
+            //Utvidet for-løkke
+            for(double[] day : usage) {
+                for(double hour : day) {
+                    totalUsage += hour;
                 }
             }
 
-            return price;
+            //Rate of Norgespris is 0.5 nok/kWh
+            double Norgespris = 0.5;
+            return totalUsage * Norgespris;
+
         }
     }
 
