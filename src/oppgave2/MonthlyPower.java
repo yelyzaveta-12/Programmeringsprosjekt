@@ -18,7 +18,7 @@ public class MonthlyPower {
 
             for(int i = 0; i < prices.length; i++) {
                 for(int j = 0; j < prices[0].length; j++) {
-                    System.out.print(prices[i][j] + " ");
+                    System.out.print(prices[i][j]);
                 }
             }
         }

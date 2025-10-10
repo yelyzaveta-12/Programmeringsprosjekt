@@ -30,17 +30,17 @@ public class DailyMain {
 
         // d) spot price
         double spotPrice = DailyPower.computeSpotPrice(powerusage_day, powerprices_day);
-        System.out.println("Spot price (weighted average): " + spotPrice);
+        System.out.println("Spot price (average): " + spotPrice);
         System.out.println();
 
         // f) total power support
         double totalSupport = DailyPower.computePowerSupport(powerusage_day, powerprices_day);
-        System.out.println("Total daily power support: " + totalSupport + " kr");
+        System.out.println("Total daily power support: " + totalSupport + " NOK");
         System.out.println();
 
         // g) Norgespris
         double norgesPrice = DailyPower.computeNorgesPrice(powerusage_day);
-        System.out.println("Norgespris (0.5 kr/kWh): " + norgesPrice + " kr");
+        System.out.println("Norgespris: " + norgesPrice + " NOK");
         System.out.println();
 
         // h) peak usage

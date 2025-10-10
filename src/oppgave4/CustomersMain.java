@@ -32,6 +32,7 @@ public class CustomersMain {
 
         //b
         System.out.println(customers.countNonNull());
+        System.out.println();
 
         //c id customer
        Customer funnet = customers.getCustomer(123);
@@ -41,7 +42,12 @@ public class CustomersMain {
             System.out.println("Ikke funnet");
         }
 
-        //d
+        //d sette in kunde - no way to implement
+        // unless I create a new customer c4
+        Customer c4 = new Customer("Dunya", "yevdokiya@gmail.com", 789, PowerAgreementType.SPOTPRICE);
+        customers.addCustomer(c4);
+        System.out.println(customers.addCustomer(c4));
+        System.out.println();
 
 
         //e
@@ -49,6 +55,7 @@ public class CustomersMain {
         if(removed != null){
             System.out.println(removed);
         }
+
 
         //f
         Customer[] alle = customers.getCustomers();
