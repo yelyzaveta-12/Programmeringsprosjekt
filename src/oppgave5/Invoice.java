@@ -5,7 +5,7 @@ import oppgave2.MonthlyPower;
 import oppgave3.PowerAgreementType;
 
 import java.sql.SQLOutput;
-import java.util.Arrays;
+import java.util.ArrayList;
 
 public class Invoice {
 
@@ -52,7 +52,6 @@ public class Invoice {
         System.out.println("Usage: " + usage);
         System.out.printf("Amount: " + amount);
         System.out.println("*******************");
-
 
     }
 }
