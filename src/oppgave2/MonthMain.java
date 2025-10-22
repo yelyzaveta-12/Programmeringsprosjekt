@@ -3,43 +3,50 @@ package oppgave2;
 public class MonthMain {
     public static void main(String[] args) {
 
-    // test data
-    double[][] power_prices_month = MonthPowerData.powerprices_month;
-    double[][] power_usage_month = MonthPowerData.powerusage_month;
+        // test data
+        double[][] power_prices_month = MonthPowerData.powerprices_month;
+        double[][] power_usage_month = MonthPowerData.powerusage_month;
 
         System.out.println("==============");
         System.out.println("OPPGAVE 2");
         System.out.println("==============");
         System.out.println();
 
-        //a
+        // a)
+        System.out.println("Power usage per month:");
         MonthlyPower.print_PowerUsage(power_usage_month);
         System.out.println();
 
-        //b
+        // b)
+        System.out.println("Power prices per month:");
         MonthlyPower.print_PowerPrices(power_prices_month);
         System.out.println();
 
-        //c
-        MonthlyPower.computePowerUsage(power_usage_month);
+        // c)
+        double totalUsage = MonthlyPower.computePowerUsage(power_usage_month);
+        System.out.println("Total power usage: " + totalUsage);
         System.out.println();
 
-        //d
+        // d)
         double threshold = 100;
-        MonthlyPower.exceedThreshold(power_usage_month, threshold);
+        boolean exceeded = MonthlyPower.exceedThreshold(power_usage_month, threshold);
+        System.out.println("Threshold of " + threshold + " exceeded? " + exceeded);
         System.out.println();
 
-        //e  public static double computeSpotPrice(double[][] usage, double[][] prices) {
-        MonthlyPower.computeSpotPrice(power_usage_month, power_prices_month);
+        // e)
+        double spotPrice = MonthlyPower.computeSpotPrice(power_usage_month, power_prices_month);
+        System.out.println("Compute Spot Price: " + spotPrice);
         System.out.println();
 
-        //f  computePowerSupport(double[][] usage, double[][] prices)
-        MonthlyPower.computePowerSupport(power_usage_month, power_prices_month);
+        // f)
+        double powerSupport = MonthlyPower.computePowerSupport(power_usage_month, power_prices_month);
+        System.out.println("Compute Power Support: " + powerSupport);
         System.out.println();
 
-        //g  Norgesprice for the month
-        MonthlyPower.computeNorgesPrice(power_usage_month);
+        // g)
+        double norgesPrice = MonthlyPower.computeNorgesPrice(power_usage_month);
+        System.out.println("Compute Norges Price: " + norgesPrice);
         System.out.println();
-}
+    }
 }
 

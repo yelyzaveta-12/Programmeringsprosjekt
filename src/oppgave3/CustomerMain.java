@@ -9,13 +9,6 @@ public class CustomerMain {
         System.out.println("==============");
         System.out.println();
 
-        /*
-        TODO
-
-         Write code that creates a Customer object and teste the methods implemented in the class
-
-        */
-
         Customer customer1 = new Customer("Yelyzaveta", "yelah2703@hvl.no", 123, PowerAgreementType.NORGESPRICE);
         Customer customer2 = new Customer("Lasse", "laaas0000@hvl.no", 456, PowerAgreementType.SPOTPRICE);
         Customer customer3 = new Customer("Marina", "fulerovam@gmail.com", 789, PowerAgreementType.POWERSUPPORT);
@@ -32,7 +25,6 @@ public class CustomerMain {
 
         customer1.setCustomer_id(666);
         System.out.println(customer1.getCustomer_id()); //works
-
 
         customer2.setAgreement(PowerAgreementType.NORGESPRICE);
         System.out.println(customer2.getAgreement());

@@ -6,15 +6,15 @@ public class DailyPower {
     // a) print power prices during a day
     public static void printPowerPrices(double[] prices) {
         for(int i = 0; i < prices.length; i++) {
-            System.out.printf("%.2f kWh ", prices[i]);
+            System.out.printf("%.2f NOK ", prices[i]);
         }
 
 
         //try extrended loop as in the forelesning 
-        for(double price : prices) {
-            System.out.println(price + " NOK ");
-        }
-        System.out.println();
+        //for(double price : prices) {
+        //    System.out.printf(prices + " NOK ");
+        // }
+        // System.out.println();
     }
 
 
@@ -48,6 +48,12 @@ public class DailyPower {
     // Strømpris med spotpris
     public static double computeSpotPrice(double[] usage, double[] prices) {
 
+        if (usage == null || prices == null) {
+            throw new IllegalArgumentException();
+        }
+        if (usage.length != prices.length) {
+            throw new IllegalArgumentException();
+        }
         double totalpriceusage = 0;
         for(int i = 0; i < prices.length; i++) {
             totalpriceusage += usage[i] * prices[i];
